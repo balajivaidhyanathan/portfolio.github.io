@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Balaji Subramanian Portfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout idea: one reading column of case studies, each a numbered five-part story that ends in a work sample. */
+:root{
+  --bg:#f3f5f8;
+  --surface:#ffffff;
+  --ink:#12171f;
+  --muted:#586272;
+  --line:#dce1e8;
+  --accent:#1c4fd6;
+  --accent-soft:#e6edfc;
+  --warn:#8a5a00;
+  --warn-soft:#fdf0d2;
+  --font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e131a;--surface:#161d27;--ink:#e8ecf2;--muted:#9ba6b6;--line:#283241;
+    --accent:#7ea3ff;--accent-soft:#1b2a4d;--warn:#f1c566;--warn-soft:#3a2f12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e131a;--surface:#161d27;--ink:#e8ecf2;--muted:#9ba6b6;--line:#283241;
+  --accent:#7ea3ff;--accent-soft:#1b2a4d;--warn:#f1c566;--warn-soft:#3a2f12;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+.nav b{font-family:var(--font-display);font-size:17px}
+.nav ul{display:flex;gap:18px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500}
+.nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(40px,7vw,72px);font-weight:700;margin:10px 0 14px}
+.hero .role{font-size:20px;color:var(--muted);margin-bottom:22px}
+.hero .claim{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,3.2vw,32px);line-height:1.25;max-width:24em;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.stat strong{display:block;font-family:var(--font-display);font-size:34px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.4}
+
+/* sections */
+section{padding:48px 0}
+.sec-head{margin-bottom:26px;max-width:46em}
+.sec-head h2{font-size:clamp(28px,4vw,40px);margin-top:8px}
+.sec-head p{margin-top:10px;color:var(--muted)}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pillar h3{font-size:22px}
+.pillar p{color:var(--muted);font-size:15.5px}
+.pillar a{margin-top:auto;font-weight:600;font-size:15px;text-decoration:none}
+.pillar a:hover{text-decoration:underline}
+
+/* case study */
+.case{border-top:1px solid var(--line)}
+.case-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:46em}
+.case-head h2{font-size:clamp(28px,4.2vw,44px)}
+.tag{display:inline-block;align-self:flex-start;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.steps{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:14px}
+.step{position:relative;padding:0 0 30px 30px}
+.step::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--font-mono);font-size:13px;display:grid;place-items:center}
+:root[data-theme="dark"] .step::before{color:#0e131a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .step::before{color:#0e131a}}
+.step h3{font-size:14px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;margin:4px 0 8px}
+.step p,.step li{max-width:62ch}
+.step ul{display:flex;flex-direction:column;gap:8px}
+.step li{padding-left:18px;position:relative}
+.step li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--accent)}
+
+/* outcome tiles */
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:4px}
+.out{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px}
+.out strong{display:block;font-family:var(--font-display);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.out span{display:block;margin-top:6px;font-size:14.5px;color:var(--muted);line-height:1.4}
+.todo{display:inline-block;background:var(--warn-soft);color:var(--warn);border:1px dashed var(--warn);border-radius:6px;padding:2px 8px;font-size:13.5px;font-weight:500}
+
+/* artifact cards */
+.artifact{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.artifact-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.artifact-bar .mono{color:var(--accent)}
+.artifact-body{padding:20px}
+.artifact h4{font-family:var(--font-display);font-size:21px;margin:0 0 14px;line-height:1.2}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:0;border-top:1px solid var(--line)}
+.rows dt,.rows dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.rows dt{font-family:var(--font-mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-right:12px}
+.rows dd{font-size:15.5px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.flow-step{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.flow-step b{font-family:var(--font-display);font-size:17px}
+.flow-step p{font-size:14px;color:var(--muted);line-height:1.45}
+.flow-step .mono{font-size:11px}
+.note{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* experience */
+.exp{display:flex;flex-direction:column}
+.exp-row{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.exp-row:last-child{border-bottom:1px solid var(--line)}
+.exp-row h3{font-size:19px}
+.exp-row .who{color:var(--muted);font-size:15px;margin-top:2px}
+.exp-row ul{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:15.5px}
+.exp-row li{padding-left:16px;position:relative}
+.exp-row li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:2px;background:var(--accent)}
+
+footer{padding:48px 0 64px;border-top:1px solid var(--line)}
+footer h2{font-size:clamp(26px,4vw,38px);margin-bottom:12px}
+footer p{color:var(--muted);max-width:56ch}
+.contact{margin-top:18px;font-size:19px;font-weight:600}
+.fine{margin-top:28px;font-size:13.5px;color:var(--muted);max-width:70ch}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pillars,.two{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .rows{grid-template-columns:1fr}
+  .rows dt{border-bottom:0;padding-bottom:0}
+  .exp-row{grid-template-columns:1fr}
+  .step{padding-left:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root,:root[data-theme="dark"]{--bg:#f5f3ee;--surface:#fff;--ink:#15243a;--muted:#526174;--line:#dce1e5;--accent:#2458d5;--accent-soft:#eaf0ff;color-scheme:light}
+body{background:var(--bg);font-size:16px}.wrap{max-width:1240px;padding:0 36px}.nav{background:#f5f3eef2;z-index:20}.nav .wrap{min-height:76px}.nav b{font-size:20px;letter-spacing:-.05em}.nav a{font-size:13px}.nav a:hover{color:var(--accent)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#102039;color:#fff;border-radius:30px;padding:64px 48px 42px;margin:26px 0 24px;box-shadow:0 24px 65px #10203920}.hero:before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 95% 0%,#3864d9 0%,transparent 55%),repeating-linear-gradient(125deg,transparent 0 38px,#ffffff09 39px 40px)}.hero .mono,.hero .role{color:#c1cde5}.hero h1{font-size:clamp(42px,7vw,88px);letter-spacing:-.065em;max-width:10em;margin:20px 0}.hero .claim{font-size:clamp(24px,3vw,36px);color:#e1eaff;max-width:24em}.stats{gap:10px;margin-top:48px}.stat{background:#ffffff0d;border:1px solid #ffffff26;border-radius:16px;padding:22px}.stat strong{color:#a9c3ff;font-size:42px;letter-spacing:-.05em}.stat span{color:#d6e0f1}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-actions a{padding:11px 19px;border-radius:100px;text-decoration:none;font-weight:600;background:#fff;color:#102039}.hero-actions a+ a{background:transparent;border:1px solid #ffffff55;color:#fff}
+section{padding:64px 0;scroll-margin-top:90px}.sec-head h2,.case-head h2{letter-spacing:-.045em}.sec-head h2{font-size:clamp(32px,5vw,52px)}.pillars{gap:16px}.pillar{border-radius:20px;padding:28px;min-height:220px;box-shadow:0 8px 25px #15243a08;transition:transform .2s}.pillar:hover{transform:translateY(-4px)}.pillar .mono{color:var(--accent)}.pillar h3{font-size:28px;letter-spacing:-.04em}.pillar a{padding-top:12px}.case{border-top:0}.case-head{max-width:none;background:#142741;color:#fff;padding:38px;border-radius:22px;margin-bottom:18px;position:relative;overflow:hidden}.case-head:after{content:attr(data-brand);position:absolute;right:22px;bottom:-35px;font-family:var(--font-display);font-size:150px;font-weight:700;letter-spacing:-.09em;color:#ffffff0b;pointer-events:none}.case-head h2{max-width:20em;font-size:clamp(30px,4vw,52px);position:relative;z-index:1}.case-head .mono{color:#c7d6ed}.case-head .tag{background:#ffffff20;color:#fff}.case#cisco .case-head{background:#075b78}.case#edvak .case-head{background:#2349a2}.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:0;margin:0}.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px 26px 64px;min-width:0}.step:before{left:20px;top:24px;background:var(--accent-soft);color:var(--accent)!important;width:30px;height:30px}.step h3{color:var(--accent);margin:5px 0 12px}.step:nth-child(n+3){grid-column:1/-1}.step p,.step li{max-width:none}.step:nth-child(3) ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.artifact{border-radius:14px}.artifact-bar{background:#edf1f8}.artifact-body{padding:24px}.artifact h4{font-size:26px;letter-spacing:-.035em}.flow-step{border-radius:12px;padding:16px;background:#f3f6fc}.flow-step b{color:#214b9d}.outs{gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.out{border:0;background:#eaf0ff;border-radius:12px;padding:20px}.out strong{color:#214b9d;font-size:30px;letter-spacing:-.04em}.out span{font-size:13px}.two{gap:18px}.exp{position:relative;gap:12px}.exp-row,.exp-row:last-child{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;grid-template-columns:150px 1fr}.exp-row h3{font-size:24px}.exp-row>.mono{color:var(--accent)}footer{background:#102039;color:white;border:0;padding:60px 0}footer p,footer .fine{color:#bdcbe1}footer a{color:#a9c3ff}footer h2{letter-spacing:-.04em}.todo{display:none}.progress{position:fixed;top:0;left:0;height:3px;background:#477bff;z-index:30;width:0;pointer-events:none}
+@media(max-width:860px){.wrap{padding:0 20px}.hero{padding:40px 26px}.steps{grid-template-columns:1fr}.step:nth-child(3) ul{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.nav .wrap{padding-top:12px;padding-bottom:12px}.case-head{padding:28px}.case-head:after{font-size:90px;bottom:-20px}}@media(max-width:560px){.wrap{padding:0 14px}.hero{padding:32px 20px;border-radius:20px}.stat{padding:14px}.stat strong{font-size:32px}.nav ul{gap:10px}.nav a{font-size:12px}.step{padding:20px 16px 20px 50px}.step:before{left:12px;top:20px}.flow{grid-template-columns:1fr}.exp-row,.exp-row:last-child{grid-template-columns:1fr}.rows{grid-template-columns:1fr!important}section{padding:40px 0}.artifact-body{padding:16px}.case-head:after{display:none}}@media print{.nav,.progress,.hero-actions{display:none}.hero,.case-head,footer{print-color-adjust:exact}.step,.artifact,.exp-row{break-inside:avoid}}
+.case#hcltech .case-head{background:#0d5c4b}
+</style>
+</head>
+<body><div aria-hidden="true" class="progress"></div>
+<header class="nav">
+<div class="wrap">
+<b>Balaji Subramanian</b>
+<nav aria-label="Sections">
+<ul>
+<li><a href="#approach">Approach</a></li>
+<li><a href="#ibm">IBM</a></li>
+<li><a href="#cisco">Cisco</a></li>
+<li><a href="#hcltech">HCLTech</a></li>
+<li><a href="#edvak">Edvak</a></li>
+<li><a href="#samples">Work samples</a></li>
+<li><a href="#experience">Experience</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main>
+<div class="wrap">
+<div class="hero">
+<p class="mono">Marketing portfolio · Positioning, go-to-market, demand</p>
+<h1>Balaji Subramanian</h1>
+<p class="role">Head of Marketing · 15+ years in enterprise B2B technology marketing</p>
+<p class="claim">I turn positioning into narratives that senior executives repeat and launch plans that sales teams can use.</p><div class="hero-actions"><a href="#ibm">Explore selected work ↗</a><a href="#experience">View career journey</a></div>
+<div class="stats"><div class="stat"><strong>$2M</strong><span>Revenue reached at Edvak</span></div>
+<div class="stat"><strong>Top 3</strong><span>IBM brand health in Services, India &amp; South Asia</span></div>
+<div class="stat"><strong>30+</strong><span>qualified executive conversations from one executive campaign</span></div>
+<div class="stat"><strong>$1M</strong><span>revenue from one digital campaign for a Draeger partner in Dubai</span></div>
+<div class="stat"><strong>40+</strong><span>customer case studies produced for HCLTech</span></div>
+</div>
+</div>
+<section id="approach" style="padding-top:24px">
+<div class="sec-head">
+<p class="mono">How to read this portfolio</p>
+<h2>Three things this work proves</h2>
+<p>Each project below follows the same story: my role, the challenge, my approach, the work itself, and the outcome.</p>
+</div>
+<div class="pillars">
+<div class="pillar">
+<p class="mono">Pillar 1</p>
+<h3>How I think</h3>
+<p>Positioning and market analysis that turn a corporate message into a customer-centric narrative.</p>
+<a href="#ibm">IBM: Let’s put smart to work →</a>
+</div>
+<div class="pillar">
+<p class="mono">Pillar 2</p>
+<h3>How I work with others</h3>
+<p>I write the plan, then enable Sales, Product Marketing, global teams and agencies, and launch it together.</p>
+<a href="#cisco">Cisco: The bridge to possible →</a>
+</div>
+<div class="pillar">
+<p class="mono">Pillar 3</p>
+<h3>That I deliver</h3>
+<p>Campaigns, events and pipeline, with a one-pager and a pitch brief to show the craft.</p>
+<a href="#edvak">Edvak and work samples →</a>
+</div>
+</div>
+</section>
+<!-- ============ IBM ============ -->
+<section class="case" id="ibm">
+<div class="case-head" data-brand="IBM">
+<span class="tag">Pillar 1 · How I think</span>
+<h2>IBM: “Let’s put smart to work” positioning and narrative</h2>
+<p class="mono">IBM India &amp; South Asia · via Ogilvy and MRM//McCann</p>
+</div>
+<div class="steps">
+<div class="step" data-n="1">
+<h3>My role</h3>
+<p>I developed the brand positioning for IBM’s “Let’s put smart to work” campaign as Account Director at Ogilvy. I then orchestrated IBM’s corporate brand transformation in India and South Asia, from executive engagement to media partnerships.</p>
+</div>
+<div class="step" data-n="2">
+<h3>The challenge</h3>
+<p>Turn corporate messaging into customer-centric narratives that senior executives would respond to, and raise IBM’s brand health in Services and Cloud against its competitors.</p>
+</div>
+<div class="step" data-n="3">
+<h3>My approach</h3>
+<ul>
+<li>Built the narrative on data-driven storytelling, so every claim rested on customer evidence.</li>
+<li>Designed executive engagement blueprints that set out how IBM shows up with senior executives.</li>
+<li>Established the “Executive Friday” engagement model for consistent executive conversations.</li>
+<li>Created an account intelligence framework that combines competitive insight, stakeholder mapping and personalized marketing to speed up deals.</li>
+<li>Set up media partnerships: Economic Times for the “Reshape Tomorrow” executive campaign, and CNN for immersive case studies.</li>
+</ul>
+</div>
+<div class="step" data-n="4">
+<h3>The artifact</h3>
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">Positioning &amp; narrative architecture</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>One idea, five decisions</h4>
+<dl class="rows">
+<dt>Audience</dt><dd>Senior executives and decision-makers at target enterprises in India and South Asia.</dd>
+<dt>The shift</dt><dd>From describing what IBM does to telling customer-centric stories about what customers get done.</dd>
+<dt>Core idea</dt><dd>“Let’s put smart to work.” Technology earns its value when it is put to work on a real business problem.</dd>
+<dt>Proof</dt><dd>Customer case studies, data-driven storytelling, and immersive case studies with CNN.</dd>
+<dt>Channels</dt><dd>Full-page ads in major Indian newspapers, the Economic Times executive campaign, virtual conferences, and Executive Friday conversations.</dd>
+<dt>Measures</dt><dd>Brand health rank in Services and Cloud, NPS, qualified executive conversations, traffic and conversions.</dd>
+</dl>
+<p class="note">Built from my own project notes to show how I structure a narrative. It is not IBM material.</p>
+</div>
+</div>
+</div>
+<div class="step" data-n="5">
+<h3>The outcome</h3>
+<div class="outs">
+<div class="out"><strong>Top 3 / Top 5</strong><span>Brand health in Services and in Cloud</span></div>
+<div class="out"><strong>30+</strong><span>qualified executive conversations from “Reshape Tomorrow”</span></div>
+<div class="out"><strong>+20%</strong><span>traffic and conversions from the same campaign</span></div>
+<div class="out"><strong>+25% YoY</strong><span>inbound leads from IBM virtual conferences</span></div>
+<div class="out"><strong>NPS 70+</strong><span>maintained across executive engagement</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ CISCO ============ -->
+<section class="case" id="cisco">
+<div class="case-head" data-brand="CISCO">
+<span class="tag">Pillar 2 · How I work with others</span>
+<h2>Cisco: “The bridge to possible” go-to-market</h2>
+<p class="mono">Cisco India, US and Australia · via MRM//McCann</p>
+</div>
+<div class="steps">
+<div class="step" data-n="1">
+<h3>My role</h3>
+<p>I built Cisco’s “The bridge to possible” positioning at MRM//McCann. I led content strategy, messaging and customer advocacy for Cisco India’s go-to-market, working with Sales, Product Marketing, global stakeholders and agencies.</p>
+</div>
+<div class="step" data-n="2">
+<h3>The challenge</h3>
+<p>Translate complex technology into narratives that work for audiences from senior executives to technical buyers, across verticals and segments, while several teams and regions moved at the same time.</p>
+</div>
+<div class="step" data-n="3">
+<h3>My approach</h3>
+<ul>
+<li>Ran one end-to-end content strategy tied to business priorities by vertical and segment.</li>
+<li>Built account-based marketing that positioned Cisco as a premier IT services provider in India, the US and Australia.</li>
+<li>Produced e-books, thought leadership blogs and product assessment pages for each market.</li>
+<li>Owned messaging for flagship events so every touchpoint said the same thing.</li>
+<li>Led the Cisco India social media strategy to amplify leadership voices, and set up the customer advocacy charter to put customers’ voices behind the pipeline.</li>
+<li>Held weekly updates with global MRM//McCann teams on timelines and red flags, and reported spend, leads, revenue and ROI to the Cisco executive team.</li>
+</ul>
+</div>
+<div class="step" data-n="4">
+<h3>The artifact</h3>
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">Plan, enable, launch</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>How one go-to-market moves from plan to pipeline</h4>
+<div class="flow">
+<div class="flow-step"><span class="mono">1 · Plan</span><b>Align</b><p>Set messaging by vertical and segment against business priorities, with Sales and Product Marketing.</p></div>
+<div class="flow-step"><span class="mono">2 · Enable</span><b>Brief</b><p>Give global stakeholders and agencies the narrative, audiences and assets before anything goes live.</p></div>
+<div class="flow-step"><span class="mono">3 · Launch</span><b>Activate</b><p>Release campaigns, content and flagship event messaging with one voice across touchpoints.</p></div>
+<div class="flow-step"><span class="mono">4 · Amplify</span><b>Advocate</b><p>Add social leadership content and customer advocacy to build trust and support pipeline.</p></div>
+<div class="flow-step"><span class="mono">5 · Measure</span><b>Report</b><p>Track spend, leads, revenue and ROI, then report to the executive team and adjust.</p></div>
+</div>
+<p class="note">Built from my own project notes. It is not Cisco material.</p>
+</div>
+</div>
+</div>
+<div class="step" data-n="5">
+<h3>The outcome</h3>
+<div class="outs">
+<div class="out"><strong>+30%</strong><span>MQLs above goal for Cisco Collaboration</span></div>
+<div class="out"><strong>+45%</strong><span>above the sales goal for Cisco Cybersecurity, through SEO and Google Ads</span></div>
+<div class="out"><strong>$20,000</strong><span>cost reduction after replacing underperforming vendors</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ HCLTECH ============ -->
+<section class="case" id="hcltech">
+<div class="case-head" data-brand="HCLTECH">
+<span class="tag">Pillar 1 · How I think</span>
+<h2>HCLTech: brand, GTM and category positioning for GCC and Digital Business Services</h2>
+<p class="mono">HCLTech · GCC and Digital Business Services · via Zensciences</p>
+</div>
+<div class="steps">
+<div class="step" data-n="1">
+<h3>My role</h3>
+<p>I operate at the core of Zensciences&rsquo; strategic research engine, partnering directly on market-facing strategy, competitive positioning and category design for AI and Digital Engineering services firms. For HCLTech, I lead brand transformation projects across the marketing lifecycle.</p>
+</div>
+<div class="step" data-n="2">
+<h3>The challenge</h3>
+<p>Stand out in a crowded IT services and ER&amp;D market with an AI-driven narrative, and make GCC offerings visible and attractive, including as tech employers of choice.</p>
+</div>
+<div class="step" data-n="3">
+<h3>My approach</h3>
+<ul>
+<li>Led brand transformation projects across the marketing lifecycle, focused on AI-driven narratives.</li>
+<li>Spearheaded employer branding initiatives for GCCs that raise their visibility and attractiveness as tech employers of choice.</li>
+<li>Developed GTM strategies for key players in IT services and ER&amp;D to improve their market positioning.</li>
+<li>Used Gartner, Forrester, ISG and IDC reports and frameworks to reconstruct category logic and find whitespace opportunities.</li>
+<li>Led leadership interviews, customer discovery and competitive intelligence studies, applying structured qualitative and statistical techniques to derive differentiated value propositions.</li>
+<li>Mapped competitive value propositions, messaging density, ecosystem claims and capability clusters to engineer distinct strategic positioning.</li>
+</ul>
+</div>
+<div class="step" data-n="4">
+<h3>The artifact</h3>
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">Positioning research method</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>From analyst frameworks to a distinct position</h4>
+<div class="flow">
+<div class="flow-step"><span class="mono">1 · Category</span><b>Frame</b><p>Use analyst reports and frameworks to reconstruct category logic and spot whitespace.</p></div>
+<div class="flow-step"><span class="mono">2 · Listen</span><b>Discover</b><p>Run leadership interviews and customer discovery to learn what buyers value.</p></div>
+<div class="flow-step"><span class="mono">3 · Compete</span><b>Map</b><p>Map value propositions, messaging density, ecosystem claims and capability clusters.</p></div>
+<div class="flow-step"><span class="mono">4 · Differentiate</span><b>Decide</b><p>Apply qualitative and statistical techniques to derive differentiated value propositions.</p></div>
+<div class="flow-step"><span class="mono">5 · Launch</span><b>Tell</b><p>Turn the position into a GTM strategy, an AI-driven narrative and an employer brand.</p></div>
+</div>
+<p class="note">Built from my own project notes. It contains no confidential client material.</p>
+</div>
+</div>
+</div>
+<div class="step" data-n="5">
+<h3>The outcome</h3>
+<div class="outs">
+<div class="out"><strong>40+</strong><span>customer case studies produced for HCLTech</span></div>
+<div class="out"><strong>+15%</strong><span>brand visibility in the Middle East and APAC</span></div>
+<div class="out"><strong>+15%</strong><span>brand consistency and engagement from a new social design language</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ EDVAK ============ -->
+<section class="case" id="edvak">
+<div class="case-head" data-brand="EDVAK">
+<span class="tag">Pillar 3 · That I deliver</span>
+<h2>Edvak: from US market entry to $2M in revenue</h2>
+<p class="mono">Edvak · Product marketing, GTM and growth leadership · Current</p>
+</div>
+<div class="steps">
+<div class="step" data-n="1">
+<h3>My role</h3>
+<p>As Head of Marketing, I defined the US market entry strategy, including product marketing, GTM execution, brand positioning, ICP definitions, KPIs and frameworks tailored to mid-size healthcare practices. I helped scale the business through its 1-to-10 and 10-to-100 growth stages.</p>
+</div>
+<div class="step" data-n="2">
+<h3>The challenge</h3>
+<p>Build a repeatable growth engine from scratch, differentiate a clinical technology product in the US market and improve acquisition efficiency in a lean early-stage environment.</p>
+</div>
+<div class="step" data-n="3">
+<h3>My approach</h3>
+<ul><li>Crafted differentiated product positioning and launch communications for practice owners and administrators, translating clinical features into compelling value propositions.</li><li>Developed sales enablement presentations and case studies in partnership with Sales to accelerate deal conversion.</li><li>Built the demand generation engine across Google Ads, LinkedIn, Meta, SEO, content, events and email, with HubSpot-based MQL, CAC, ROI and attribution tracking.</li><li>Deployed AI for dynamic marketing budget optimization and built dashboards to reduce waste and support analytics-led experimentation.</li><li>Improved landing page conversion through systematic A/B testing and CRO, tracking CPC, CPL, CLTV and DAU.</li><li>Built and mentored the marketing team from zero, hiring talent, establishing OKRs and KPIs and creating cross-functional workflows with Product and Sales.</li><li>Owned the full US event cycle, from event selection and sponsorships to execution and post-event nurture.</li></ul>
+</div>
+<div class="step" data-n="4">
+<h3>The artifact</h3>
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">One-page playbook</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>Event to pipeline in five stages</h4>
+<div class="flow">
+<div class="flow-step"><span class="mono">1</span><b>Evaluate &amp; plan</b><p>Choose events by audience fit and pipeline potential.</p></div>
+<div class="flow-step"><span class="mono">2</span><b>Sponsors &amp; vendors</b><p>Negotiate sponsorships and manage vendors.</p></div>
+<div class="flow-step"><span class="mono">3</span><b>Pre-event</b><p>Promote to target accounts with ABM and paid LinkedIn.</p></div>
+<div class="flow-step"><span class="mono">4</span><b>On the ground</b><p>Run the event and capture every conversation.</p></div>
+<div class="flow-step"><span class="mono">5</span><b>Nurture</b><p>Send follow-up sequences that lead to sales conversations.</p></div>
+</div>
+<p class="note">Tracked in HubSpot and LinkedIn Campaign Manager. Built from my own role description.</p>
+</div>
+</div>
+</div>
+<div class="step" data-n="5"><h3>Business impact</h3><div class="outs"><div class="out"><strong>$2M</strong><span>Revenue reached during business growth</span></div><div class="out"><strong>16x</strong><span>Increase in lead volume</span></div><div class="out"><strong>87.5%</strong><span>Reduction in cost per lead</span></div><div class="out"><strong>3 months</strong><span>Paid acquisition turnaround</span></div><div class="out"><strong>$8,000</strong><span>Campaign budget for the turnaround</span></div></div><div class="artifact" style="margin-top:18px"><div class="artifact-body"><h4>Paid acquisition efficiency</h4><p class="mono">Before · $4,000 CPL</p><div style="height:24px;background:var(--line);border-radius:6px;margin:8px 0 16px;overflow:hidden"><div style="width:100%;height:100%;background:#64748b"></div></div><p class="mono">After · $500 CPL</p><div style="height:24px;background:var(--line);border-radius:6px;margin:8px 0;overflow:hidden"><div style="width:12.5%;height:100%;background:#2563eb"></div></div><p class="note">Cost per lead before and after the three-month turnaround.</p></div></div></div>
+</div>
+</section>
+<!-- ============ WORK SAMPLES ============ -->
+<section class="case" id="samples">
+<div class="sec-head">
+<span class="tag">Pillar 3 · That I deliver</span>
+<h2 style="margin-top:14px">Work samples from Cisco, IBM, Edvak and HCLTech</h2>
+<p>Five short documents from these four brands, built the way I hand them to leaders and partners. They are based on my own project notes and public sources, and contain no confidential client material.</p>
+</div>
+<div class="two">
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">One-pager · Cisco</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>Cisco India go-to-market on one page</h4>
+<dl class="rows" style="grid-template-columns:110px 1fr">
+<dt>Positioning</dt><dd>&ldquo;The bridge to possible&rdquo;, built at MRM//McCann.</dd>
+<dt>Audience</dt><dd>Senior executives to technical buyers, across verticals and segments.</dd>
+<dt>Content</dt><dd>E-books, thought leadership blogs and product assessment pages for India, the US and Australia.</dd>
+<dt>ABM</dt><dd>Account-based marketing that positions Cisco as a premier IT services provider.</dd>
+<dt>Advocacy</dt><dd>A customer advocacy charter that puts customer voices behind the pipeline.</dd>
+<dt>Governance</dt><dd>Weekly updates with global teams, and executive reporting on spend, leads, revenue and ROI.</dd>
+<dt>Results</dt><dd>Collaboration MQLs 30% above goal, Cybersecurity sales 45% above goal, and $20,000 saved on vendors.</dd>
+</dl>
+</div>
+</div>
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">Customer story · Cisco</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>Frankfurt University Hospital: connected healthcare</h4>
+<dl class="rows" style="grid-template-columns:110px 1fr">
+<dt>Customer</dt><dd>Frankfurt University Hospital, one of Germany&rsquo;s leading hospitals and the largest in the Hesse region, and a Cisco customer for over 20 years.</dd>
+<dt>Challenge</dt><dd>Limited visibility into patient flow meant longer waits, equipment was hard to track, and any network upgrade had to keep downtime minimal in 24/7 care.</dd>
+<dt>Solution</dt><dd>Cisco campus switching and wireless, plus Cisco Spaces for patient and asset tracking, with a Hypros dashboard and partner Axians for IT services.</dd>
+<dt>Outcome</dt><dd>Patient paths became visible in a cardiology pilot, equipment is tracked in real time, and upgrades ran with minimal downtime.</dd>
+<dt>Next</dt><dd>A foundation for EU-funded work on a command-and-control center and a digital twin for patient care.</dd>
+<dt>Narrative</dt><dd>Start from the hospital&rsquo;s daily problem, show the technology as the answer, and finish with where it leads.</dd>
+<dt>Source</dt><dd><a href="https://www.cisco.com/site/us/en/about/case-studies-customer-stories/frankfurt-university-connected-healthcare.html" rel="noopener">Cisco customer story</a></dd>
+</dl>
+</div>
+</div>
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">Customer story · IBM</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>iKure: taking cardiac care to rural India</h4>
+<dl class="rows" style="grid-template-columns:110px 1fr">
+<dt>Customer</dt><dd>iKure, a social enterprise that brings primary healthcare to rural communities in India.</dd>
+<dt>Challenge</dt><dd>India has roughly one doctor for every 6,000 patients, and most people live in rural areas with little access to basic care.</dd>
+<dt>Solution</dt><dd>IBM Cloud Pak for Data and Watson AI power a predictive cardiac care model that ranks patients by severity, so cardiologists treat the most urgent cases first.</dd>
+<dt>Reach</dt><dd>9 million people across 7 Indian states, 200 hubs planned, and the platform in 9 African countries and Vietnam.</dd>
+<dt>Narrative</dt><dd>Lead with the patient problem, show the technology as the means, and close with reach. This is the customer-centric storytelling I applied to IBM&rsquo;s corporate messaging.</dd>
+<dt>Source</dt><dd><a href="https://www.ibm.com/case-studies/ikure-cloudpakfordata" rel="noopener">IBM case study, published May 2024</a></dd>
+</dl>
+</div>
+</div>
+<div class="artifact">
+<div class="artifact-bar"><span class="mono">One-pager · Edvak</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>Paid acquisition turnaround in three months</h4>
+<dl class="rows" style="grid-template-columns:110px 1fr">
+<dt>Problem</dt><dd>Paid acquisition was costing $4,000 per lead.</dd>
+<dt>Budget</dt><dd>$8,000 over three months.</dd>
+<dt>Actions</dt><dd>Systematic A/B testing and landing page optimization, AI-driven budget optimization with dashboards to cut waste, and HubSpot tracking of MQL, CAC and ROI.</dd>
+<dt>Result</dt><dd>Cost per lead fell from $4,000 to $500, an 87.5% reduction, and lead volume grew 16x.</dd>
+</dl>
+</div>
+</div>
+<div class="artifact" style="grid-column:1/-1">
+<div class="artifact-bar"><span class="mono">One-pager · HCLTech</span><span class="mono">Work sample</span></div>
+<div class="artifact-body">
+<h4>HCLTech GCC and Digital Business Services</h4>
+<dl class="rows" style="grid-template-columns:110px 1fr">
+<dt>Focus</dt><dd>Brand transformation and AI-driven narratives across the marketing lifecycle.</dd>
+<dt>Research</dt><dd>Gartner, Forrester, ISG and IDC frameworks, leadership interviews, customer discovery and competitive intelligence.</dd>
+<dt>Positioning</dt><dd>Mapped value propositions, messaging density, ecosystem claims and capability clusters to find whitespace.</dd>
+<dt>Employer brand</dt><dd>GCC initiatives that raise visibility as a tech employer of choice.</dd>
+<dt>Results</dt><dd>40+ case studies and a 15% rise in brand visibility in the Middle East and APAC.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ EXPERIENCE ============ -->
+<section class="case" id="experience">
+<div class="sec-head">
+<p class="mono">Career</p>
+<h2>Experience</h2>
+</div>
+<div class="exp">
+<div class="exp-row">
+<p class="mono">Current</p>
+<div><h3>Edvak</h3><p class="who">Head of Marketing</p>
+<ul><li>Defined US market entry and GTM strategy, built the marketing team and demand engine from scratch, helped grow revenue to $2M and reduced CPL from $4,000 to $500.</li></ul></div>
+</div>
+<div class="exp-row">
+<p class="mono">2024 – 2025</p>
+<div><h3>Zensciences</h3><p class="who">Senior Marketing Consultant · HCLTech, Quality Kiosk, HTC Global, Fosfor</p>
+<ul>
+<li>Work at the core of the strategic research engine on competitive positioning and category design for AI and Digital Engineering services firms.</li>
+<li>Led brand transformation, GCC employer branding and GTM strategy for HCLTech, backed by analyst research, leadership interviews and customer discovery.</li>
+<li>Produced 40+ case studies, raised HCLTech brand visibility 15% in the Middle East and APAC, and lifted Fosfor website traffic 20%.</li>
+</ul></div>
+</div>
+<div class="exp-row">
+<p class="mono">2022 – 2024</p>
+<div><h3>Gravity</h3><p class="who">Partner Marketing Lead · Draeger and partners</p>
+<ul>
+<li>Led a team of 8 digital marketers and 4 web contractors.</li>
+<li>Generated $1M in revenue for a Draeger partner in Dubai; beat 2022–23 targets with 35% growth.</li>
+<li>Led partner websites in Qatar and Oman, with a 60% increase in lead generation.</li>
+</ul></div>
+</div>
+<div class="exp-row">
+<p class="mono">2019 – 2022</p>
+<div><h3>Ogilvy &amp; Mather</h3><p class="who">Account Director · IBM EMEA &amp; India, Lenovo, Amazon India</p>
+<ul>
+<li>Developed “Let’s put smart to work” positioning and launched the IBM Think event with the creative team.</li>
+<li>Built virtual conferences that grew inbound leads 25% year on year.</li>
+<li>Launched Lenovo Services in India and the Amazon Fire TV hotspot in Mumbai.</li>
+</ul></div>
+</div>
+<div class="exp-row">
+<p class="mono">2016 – 2019</p>
+<div><h3>MRM//McCann</h3><p class="who">Account Manager · Intel, Cisco, BITS Pilani</p>
+<ul>
+<li>Built Cisco’s “The bridge to possible” positioning and ABM for India, the US and Australia.</li>
+<li>Led Intel’s “Innovate for digital India” challenge from ideation to execution.</li>
+</ul></div>
+</div>
+<div class="exp-row">
+<p class="mono">2011 – 2016</p>
+<div><h3>Earlier roles</h3><p class="who">Merlin Digital (Dubai) · Interactive Avenues (IPG) · Geek Creative Agency · DDB Mudra</p>
+<ul><li>Digital, social and e-commerce work for ING Vysya Bank, Exide Life, Miller High Life, Peter England and Big Bazaar.</li></ul></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<h2>Let’s talk about your next launch</h2>
+<p>I am open to Head of Marketing and product marketing leadership roles in enterprise B2B technology.</p>
+<p class="contact"><a href="tel:+917338564321">+91 73385 64321</a></p>
+<p class="contact"><a href="mailto:balajivaidhyanathan@gmail.com">balajivaidhyanathan@gmail.com</a></p>
+<p class="contact"><a href="https://www.linkedin.com/in/balaji-s-b50b5b24/" rel="noopener">LinkedIn: linkedin.com/in/balaji-s-b50b5b24</a></p>
+<p class="fine">Education: Master of International Business, GRD School of Management; B.Tech Mechanical Engineering, SASTRA University. Work samples are based on my own project notes and contain no confidential client material.</p>
+</div>
+</footer>
+<script>const bar=document.querySelector(".progress");function update(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%"}addEventListener("scroll",update,{passive:true});addEventListener("resize",update);update();</script></body>
+</html>
